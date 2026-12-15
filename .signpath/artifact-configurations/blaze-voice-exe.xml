@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<artifact-configuration xmlns="http://signpath.io/artifact-configuration/v1">
+  <parameters>
+    <parameter name="version" required="true" />
+  </parameters>
+  <!-- release.sh uploads the build output named blaze-desktop.exe. It is
+       copied to "Blaze Voice.exe" only after SignPath returns the signed
+       binary. -->
+  <pe-file path="blaze-desktop.exe"
+           product-name="Blaze Voice"
+           product-version="${version}"
+           file-version="${version}">
+    <authenticode-sign />
+  </pe-file>
+</artifact-configuration>

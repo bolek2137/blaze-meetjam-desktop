@@ -1,0 +1,15 @@
+{
+  "name": "blaze-voice-desktop",
+  "private": true,
+  "version": "0.19.0",
+  "type": "module",
+  "scripts": {
+    "tauri": "tauri",
+    "dev": "tauri dev",
+    "build": "tauri build",
+    "test": "cargo test --manifest-path ptt-core/Cargo.toml"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2"
+  }
+}

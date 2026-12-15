@@ -1,0 +1,103 @@
+name: Sign Windows release with SignPath
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Version being signed (must match src-tauri/Cargo.toml)
+        required: true
+        type: string
+      signing_policy:
+        description: SignPath signing policy slug
+        required: true
+        default: release-signing
+        type: string
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  sign-windows:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Verify release version
+        run: |
+          python3 - "${{ inputs.version }}" <<'PY'
+          import sys, tomllib
+          with open('src-tauri/Cargo.toml', 'rb') as fh:
+              version = tomllib.load(fh)['package']['version']
+          if version != sys.argv[1]:
+              raise SystemExit(f'Cargo.toml version {version} does not match input {sys.argv[1]}')
+          print('version', version)
+          PY
+
+      - name: Install Windows cross-build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            build-essential \
+            curl \
+            file \
+            libayatana-appindicator3-dev \
+            librsvg2-dev \
+            libssl-dev \
+            libwebkit2gtk-4.1-dev \
+            libxdo-dev \
+            mingw-w64 \
+            patchelf \
+            zip
+
+      - name: Install Rust Windows target
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-pc-windows-gnu
+
+      - name: Build Windows desktop
+        run: cargo build --release --manifest-path src-tauri/Cargo.toml --target x86_64-pc-windows-gnu --locked
+
+      - name: Stage unsigned executable
+        run: |
+          mkdir -p unsigned
+          cp src-tauri/target/x86_64-pc-windows-gnu/release/blaze-desktop.exe unsigned/blaze-desktop.exe
+
+      - name: Upload unsigned artifact
+        id: unsigned
+        uses: actions/upload-artifact@v4
+        with:
+          name: blaze-voice-${{ inputs.version }}-unsigned
+          path: unsigned/blaze-desktop.exe
+          if-no-files-found: error
+
+      - name: Sign with SignPath
+        uses: signpath/github-action-submit-signing-request@v3
+        with:
+          api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
+          organization-id: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
+          project-slug: blaze-voice
+          signing-policy-slug: ${{ inputs.signing_policy }}
+          artifact-configuration-slug: blaze-voice-exe
+          github-artifact-id: ${{ steps.unsigned.outputs.artifact-id }}
+          wait-for-completion: true
+          wait-for-completion-timeout-in-seconds: 1800
+          output-artifact-directory: ${{ runner.temp }}/signed
+          parameters: |
+            version: ${{ toJSON(inputs.version) }}
+
+      - name: Verify signed executable
+        run: |
+          SIGNED_EXE="$(find "$RUNNER_TEMP/signed" -type f -iname 'blaze-desktop.exe' | head -n 1)"
+          test -n "$SIGNED_EXE"
+          cp "$SIGNED_EXE" "$GITHUB_WORKSPACE/Blaze Voice.exe"
+          python3 scripts/verify_authenticode.py "$GITHUB_WORKSPACE/Blaze Voice.exe"
+
+      - name: Upload signed executable
+        uses: actions/upload-artifact@v4
+        with:
+          name: blaze-voice-${{ inputs.version }}-signed-exe
+          path: Blaze Voice.exe
+          if-no-files-found: error
