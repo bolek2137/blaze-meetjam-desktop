@@ -12,6 +12,8 @@ use tauri::AppHandle;
 const MANIFEST_URL: &str = "https://blaze.pl/downloads/latest.json";
 const CHECK_TIMEOUT: Duration = Duration::from_secs(15);
 const DOWNLOAD_TIMEOUT: Duration = Duration::from_secs(600);
+// Keep the historical executable filename for in-place upgrades. The Windows
+// product metadata and UI are branded Blaze Meetjam.
 const REQUIRED_UPDATE_FILES: [&str; 2] = ["Blaze Voice.exe", "WebView2Loader.dll"];
 
 fn is_sha256_hex(value: &str) -> bool {
@@ -88,7 +90,7 @@ fn check_inner(
         if manual {
             show_info(
                 "No update available",
-                &format!("Blaze Voice {current} is up to date."),
+                &format!("Blaze Meetjam {current} is up to date."),
             );
         }
         return Ok(());
@@ -100,7 +102,7 @@ fn check_inner(
         format!("\n\n{}", manifest.notes.trim())
     };
     let prompt = format!(
-        "A new version of Blaze Voice is available.\n\nCurrent: {current}\nLatest: {}{notes}\n\nDownload and install the update now?",
+        "A new version of Blaze Meetjam is available.\n\nCurrent: {current}\nLatest: {}{notes}\n\nDownload and install the update now?",
         manifest.version
     );
 

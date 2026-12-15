@@ -7,7 +7,7 @@
        copied to "Blaze Voice.exe" only after SignPath returns the signed
        binary. -->
   <pe-file path="blaze-desktop.exe"
-           product-name="Blaze Voice"
+           product-name="Blaze Meetjam"
            product-version="${version}"
            file-version="${version}">
     <authenticode-sign />

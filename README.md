@@ -1,6 +1,6 @@
-# Blaze Voice Desktop
+# Blaze Meetjam Desktop
 
-Windows desktop client for [Blaze Voice](https://blaze.pl), a self-hosted
+Windows desktop client for [Blaze Meetjam](https://blaze.pl), a self-hosted
 voice-chat and file-sharing application.
 
 This repository contains the complete source code needed to build the
@@ -36,6 +36,8 @@ cargo build --release --manifest-path src-tauri/Cargo.toml \
 The resulting executable is
 `src-tauri/target/x86_64-pc-windows-gnu/release/blaze-desktop.exe`.
 It is copied to `Blaze Voice.exe` when the portable release is assembled.
+The filename is kept stable for updater compatibility; the Windows product
+metadata and application UI use **Blaze Meetjam**.
 
 For a native Windows development build, install the MSVC toolchain and
 WebView2 Evergreen Runtime, then run:

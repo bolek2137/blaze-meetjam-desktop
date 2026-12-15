@@ -1,6 +1,6 @@
-# Blaze Voice privacy policy
+# Blaze Meetjam privacy policy
 
-Blaze Voice is self-hosted software. The project does not operate a central
+Blaze Meetjam is self-hosted software. The project does not operate a central
 analytics service and does not sell user data.
 
 The desktop and web applications communicate only with the services needed

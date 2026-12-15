@@ -11,7 +11,7 @@ fn show_window(app: &AppHandle) {
 }
 
 pub fn create(app: &AppHandle) -> tauri::Result<()> {
-    let show = MenuItem::with_id(app, "show", "Show Blaze Voice", true, None::<&str>)?;
+    let show = MenuItem::with_id(app, "show", "Show Blaze Meetjam", true, None::<&str>)?;
     let signin = MenuItem::with_id(app, "signin", "Sign in\u{2026}", true, None::<&str>)?;
     let check_updates = MenuItem::with_id(
         app,

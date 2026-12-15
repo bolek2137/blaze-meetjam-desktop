@@ -6,8 +6,8 @@ accept its terms on your behalf.
 
 ## Application details
 
-- Project name: **Blaze Voice Desktop**
-- Public source repository: <https://github.com/bolek2137/blaze-voice-desktop>
+- Project name: **Blaze Meetjam**
+- Public source repository: <https://github.com/bolek2137/blaze-meetjam-desktop>
 - Website: <https://blaze.pl>
 - License: **GNU AGPL-3.0** (OSI-approved)
 - Downloads: <https://blaze.pl/downloads>
@@ -22,7 +22,7 @@ accept its terms on your behalf.
 
 Short description:
 
-> Blaze Voice Desktop is the Windows client for a self-hosted voice-chat
+> Blaze Meetjam Desktop is the Windows client for a self-hosted voice-chat
 > application. The Tauri shell uses the Blaze web audio stack in WebView2 and
 > adds native Google sign-in and global push-to-talk. This repository contains
 > the complete source needed to build the signed desktop executable.
@@ -32,8 +32,8 @@ Short description:
 1. Create a SignPath project using the public source repository and a
    `release-signing` signing policy with manual approval, trusted-build-system
    verification, and origin verification. Restrict releases to `main`.
-2. Upload `.signpath/artifact-configurations/blaze-voice-exe.xml` as the
-   `blaze-voice-exe` artifact configuration.
+2. Upload `.signpath/artifact-configurations/blaze-meetjam-exe.xml` as the
+   `blaze-meetjam-exe` artifact configuration.
 3. In the GitHub repository, add the `SIGNPATH_API_TOKEN` secret and the
    `SIGNPATH_ORGANIZATION_ID` variable. The API token should belong to a CI
    user with submitter permissions.

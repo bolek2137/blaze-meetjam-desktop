@@ -1,6 +1,6 @@
 # Code signing policy
 
-Blaze Voice Desktop release binaries are signed through SignPath Foundation's
+Blaze Meetjam Desktop release binaries are signed through SignPath Foundation's
 open source code signing program. The required attribution is:
 
 **Free code signing provided by [SignPath.io](https://about.signpath.io),
@@ -9,7 +9,9 @@ certificate by [SignPath Foundation](https://signpath.org).**
 ## Scope
 
 - The signed artifact is `Blaze Voice.exe`, built from this repository's
-  `src-tauri` sources by the GitHub Actions workflow.
+  `src-tauri` sources by the GitHub Actions workflow. The filename stays
+  stable for updater compatibility; the Windows product metadata is
+  **Blaze Meetjam**.
 - Microsoft's `WebView2Loader.dll` is a third-party system component and is
   not re-signed by the Blaze project.
 - The server-side Blaze application is not part of the signed desktop

@@ -79,7 +79,7 @@ fn create_main_window(app: &AppHandle) -> Result<(), Box<dyn std::error::Error>>
 
     let nav_app = app.clone();
     let window = WebviewWindowBuilder::new(app, "main", WebviewUrl::External(url))
-        .title("Blaze Voice")
+        .title("Blaze Meetjam")
         .inner_size(1280.0, 820.0)
         .min_inner_size(960.0, 620.0)
         .disable_drag_drop_handler()
@@ -217,7 +217,7 @@ fn ensure_single_instance() -> bool {
     if already_exists {
         // A second launch should surface the running tray instance instead
         // of appearing to do nothing.
-        let title: Vec<u16> = OsStr::new("Blaze Voice")
+        let title: Vec<u16> = OsStr::new("Blaze Meetjam")
             .encode_wide()
             .chain(once(0))
             .collect();
@@ -229,7 +229,7 @@ fn ensure_single_instance() -> bool {
             }
         }
         unsafe { CloseHandle(handle) };
-        eprintln!("Blaze Voice is already running.");
+        eprintln!("Blaze Meetjam is already running.");
         return false;
     }
     // Keep the mutex handle open for the lifetime of the process. A raw
@@ -266,7 +266,7 @@ pub fn run() {
             }
         })
         .build(tauri::generate_context!())
-        .expect("failed to build Blaze Voice");
+        .expect("failed to build Blaze Meetjam");
 
     app.run(|app, event| {
         if let RunEvent::ExitRequested { .. } = event {

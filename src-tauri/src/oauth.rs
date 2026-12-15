@@ -40,7 +40,7 @@ pub fn begin(app: AppHandle) {
             drop(state);
             crate::update::show_info(
                 "Sign-in in progress",
-                "Complete Google sign-in in your browser, then return to Blaze Voice.",
+                "Complete Google sign-in in your browser, then return to Blaze Meetjam.",
             );
             return;
         }
@@ -209,7 +209,7 @@ fn wait_for_callback(
                     respond(
                         &mut stream,
                         "400 Bad Request",
-                        "Sign-in was cancelled. Return to Blaze Voice and try again.",
+                        "Sign-in was cancelled. Return to Blaze Meetjam and try again.",
                     );
                     return Err(io_error(format!("provider returned error: {error}")));
                 }
@@ -239,7 +239,7 @@ fn wait_for_callback(
                 respond(
                     &mut stream,
                     "200 OK",
-                    "Sign-in complete. You can close this tab and return to Blaze Voice.",
+                    "Sign-in complete. You can close this tab and return to Blaze Meetjam.",
                 );
                 return Ok((code, state, flow));
             }
@@ -279,9 +279,9 @@ fn read_request_path(stream: &mut TcpStream) -> Option<String> {
 
 fn respond(stream: &mut TcpStream, status: &str, message: &str) {
     let body = format!(
-        "<!doctype html><meta charset=\"utf-8\"><title>Blaze Voice</title>\
+        "<!doctype html><meta charset=\"utf-8\"><title>Blaze Meetjam</title>\
          <body style=\"font-family:system-ui,sans-serif;margin:3rem;max-width:36rem\">\
-         <h1>Blaze Voice</h1><p>{message}</p></body>"
+         <h1>Blaze Meetjam</h1><p>{message}</p></body>"
     );
     let response = format!(
         "HTTP/1.1 {status}\r\nContent-Type: text/html; charset=utf-8\r\n\
