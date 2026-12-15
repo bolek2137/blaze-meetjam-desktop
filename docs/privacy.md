@@ -15,10 +15,22 @@ for the features being used:
   desktop updater retrieves a release manifest/artifact configured by the
   server operator.
 
-Server operators control their own logs, retention, accounts, and recordings.
-Voice recordings, when enabled by a server operator, remain on that server.
-For a deployment operated by someone else, that operator's privacy policy
-also applies.
+The desktop client does not record calls or collect analytics. It sends
+audio/video only to the Blaze server configured for the call. The client also
+stores its local settings and session cookies on the device.
+
+The server can record calls only when the server operator explicitly sets
+`[voice] recording_enabled = true`. Recording is disabled by default. When it
+is disabled, no new recordings are written, the Recordings UI is hidden, and
+recording playback/deletion endpoints are disabled. Disabling recording does
+not delete existing files; the operator must remove them from the configured
+recording directory.
+
+When recording is enabled for debugging, the server writes mixed Ogg/Opus
+files to the configured recording directory. Room administrators can play or
+delete recordings from the joined room, and the server operator controls
+retention. For a deployment operated by someone else, that operator's privacy
+policy also applies.
 
 The desktop app may contact the configured update endpoint at startup and
 when checking for updates. It does not include third-party advertising or

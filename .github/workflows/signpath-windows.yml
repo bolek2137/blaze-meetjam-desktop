@@ -92,12 +92,12 @@ jobs:
         run: |
           SIGNED_EXE="$(find "$RUNNER_TEMP/signed" -type f -iname 'blaze-desktop.exe' | head -n 1)"
           test -n "$SIGNED_EXE"
-          cp "$SIGNED_EXE" "$GITHUB_WORKSPACE/Blaze Voice.exe"
-          python3 scripts/verify_authenticode.py "$GITHUB_WORKSPACE/Blaze Voice.exe"
+          cp "$SIGNED_EXE" "$GITHUB_WORKSPACE/Blaze_Meetjam.exe"
+          python3 scripts/verify_authenticode.py "$GITHUB_WORKSPACE/Blaze_Meetjam.exe"
 
       - name: Upload signed executable
         uses: actions/upload-artifact@v4
         with:
           name: blaze-meetjam-${{ inputs.version }}-signed-exe
-          path: Blaze Voice.exe
+          path: Blaze_Meetjam.exe
           if-no-files-found: error

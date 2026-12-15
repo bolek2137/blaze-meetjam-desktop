@@ -4,7 +4,7 @@
     <parameter name="version" required="true" />
   </parameters>
   <!-- release.sh uploads the build output named blaze-desktop.exe. It is
-       copied to "Blaze Voice.exe" only after SignPath returns the signed
+       copied to "Blaze_Meetjam.exe" only after SignPath returns the signed
        binary. -->
   <pe-file path="blaze-desktop.exe"
            product-name="Blaze Meetjam"

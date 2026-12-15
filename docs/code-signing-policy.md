@@ -8,10 +8,9 @@ certificate by [SignPath Foundation](https://signpath.org).**
 
 ## Scope
 
-- The signed artifact is `Blaze Voice.exe`, built from this repository's
-  `src-tauri` sources by the GitHub Actions workflow. The filename stays
-  stable for updater compatibility; the Windows product metadata is
-  **Blaze Meetjam**.
+- The signed artifact is `Blaze_Meetjam.exe`, built from this repository's
+  `src-tauri` sources by the GitHub Actions workflow. The executable filename uses an underscore for signing and
+  distribution; older builds used `Blaze Voice.exe`.
 - Microsoft's `WebView2Loader.dll` is a third-party system component and is
   not re-signed by the Blaze project.
 - The server-side Blaze application is not part of the signed desktop

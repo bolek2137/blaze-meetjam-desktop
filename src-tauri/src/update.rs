@@ -12,9 +12,9 @@ use tauri::AppHandle;
 const MANIFEST_URL: &str = "https://blaze.pl/downloads/latest.json";
 const CHECK_TIMEOUT: Duration = Duration::from_secs(15);
 const DOWNLOAD_TIMEOUT: Duration = Duration::from_secs(600);
-// Keep the historical executable filename for in-place upgrades. The Windows
-// product metadata and UI are branded Blaze Meetjam.
-const REQUIRED_UPDATE_FILES: [&str; 2] = ["Blaze Voice.exe", "WebView2Loader.dll"];
+// The updater replaces the current executable in place, so the archive must
+// contain it under the same filename.
+const REQUIRED_UPDATE_FILES: [&str; 2] = ["Blaze_Meetjam.exe", "WebView2Loader.dll"];
 
 fn is_sha256_hex(value: &str) -> bool {
     let value = value.trim();
@@ -459,7 +459,7 @@ if exist \"%INSTALL%\\%EXE%\" del /f /q \"%INSTALL%\\%EXE%\" >NUL 2>NUL\r\n\
 if exist \"%INSTALL%\\WebView2Loader.dll\" del /f /q \"%INSTALL%\\WebView2Loader.dll\" >NUL 2>NUL\r\n\
 if exist \"%INSTALL%\\%EXE%.old\" del /f /q \"%INSTALL%\\%EXE%.old\" >NUL 2>NUL\r\n\
 if exist \"%INSTALL%\\WebView2Loader.dll.old\" del /f /q \"%INSTALL%\\WebView2Loader.dll.old\" >NUL 2>NUL\r\n\
-move /y \"%STAGING%\\Blaze Voice.exe\" \"%INSTALL%\\%EXE%\" >NUL 2>NUL\r\n\
+move /y \"%STAGING%\\Blaze_Meetjam.exe\" \"%INSTALL%\\%EXE%\" >NUL 2>NUL\r\n\
 move /y \"%STAGING%\\WebView2Loader.dll\" \"%INSTALL%\\WebView2Loader.dll\" >NUL 2>NUL\r\n\
 start \"\" \"%INSTALL%\\%EXE%\"\r\n\
 rmdir /s /q \"%STAGING%\" >NUL 2>NUL\r\n\
@@ -484,7 +484,7 @@ fn launch_windows_helper(
     let exe_name = current_exe
         .file_name()
         .and_then(|n| n.to_str())
-        .unwrap_or("Blaze Voice.exe");
+        .unwrap_or("Blaze_Meetjam.exe");
     let pid = std::process::id();
     let script_path = std::env::temp_dir().join("blaze-voice-update.cmd");
     let script = windows_update_script(pid, install_dir, staging_dir, exe_name);
@@ -611,7 +611,7 @@ mod tests {
             sha256: "b".repeat(64),
             notes: String::new(),
             files: vec![
-                required_file("Blaze Voice.exe"),
+                required_file("Blaze_Meetjam.exe"),
                 required_file("WebView2Loader.dll"),
             ],
             signature: "signature".to_string(),
@@ -622,9 +622,9 @@ mod tests {
     fn updater_never_creates_old_backup_files() {
         let script = windows_update_script(
             42,
-            Path::new(r"C:\Blaze Voice"),
-            Path::new(r"C:\Blaze Voice\.update-staging"),
-            "Blaze Voice.exe",
+            Path::new(r"C:\Blaze_Meetjam"),
+            Path::new(r"C:\Blaze_Meetjam\.update-staging"),
+            "Blaze_Meetjam.exe",
         );
         assert!(script.contains(r#"del /f /q "%INSTALL%\%EXE%""#));
         assert!(script.contains(r#"del /f /q "%INSTALL%\WebView2Loader.dll""#));

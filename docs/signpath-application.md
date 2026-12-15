@@ -11,7 +11,7 @@ accept its terms on your behalf.
 - Website: <https://blaze.pl>
 - License: **GNU AGPL-3.0** (OSI-approved)
 - Downloads: <https://blaze.pl/downloads>
-- Artifact to sign: `Blaze Voice.exe` (built as `blaze-desktop.exe`)
+- Artifact to sign: `Blaze_Meetjam.exe` (built as `blaze-desktop.exe`)
 - Artifact format: Windows PE, Authenticode
 - Build: `.github/workflows/signpath-windows.yml` builds the Tauri Windows
   target in GitHub Actions and submits it through SignPath's GitHub
