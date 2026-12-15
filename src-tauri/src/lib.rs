@@ -258,13 +258,6 @@ pub fn run() {
             update::spawn_startup_check(app.handle().clone());
             Ok(())
         })
-        .on_window_event(|window, event| {
-            // Closing the window keeps the tray client and push-to-talk alive.
-            if let tauri::WindowEvent::CloseRequested { api, .. } = event {
-                api.prevent_close();
-                let _ = window.hide();
-            }
-        })
         .build(tauri::generate_context!())
         .expect("failed to build Blaze Meetjam");
 

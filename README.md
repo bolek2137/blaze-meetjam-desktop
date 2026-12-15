@@ -19,7 +19,8 @@ GNU Affero General Public License v3.0. See [LICENSE](LICENSE).
 - Uses the system browser for Google sign-in with OAuth 2.0 Authorization
   Code + PKCE. The desktop app never receives Google access or refresh
   tokens.
-- Hides to the tray instead of closing when the window close button is used.
+- Exits when the window close button is used; the tray menu also provides
+  **Show Blaze Meetjam** and **Quit**.
 
 ## Build
 
