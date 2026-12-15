@@ -29,9 +29,10 @@ Short description:
 
 ## After approval
 
-1. Create a SignPath project using the public source repository and a
-   `release-signing` signing policy with manual approval, trusted-build-system
-   verification, and origin verification. Restrict releases to `main`.
+1. Create a SignPath project with slug `blaze-meetjam` using the public
+   source repository and a `release-signing` signing policy with manual
+   approval, trusted-build-system verification, and origin verification.
+   Restrict releases to `main`.
 2. Upload `.signpath/artifact-configurations/blaze-meetjam-exe.xml` as the
    `blaze-meetjam-exe` artifact configuration.
 3. In the GitHub repository, add the `SIGNPATH_API_TOKEN` secret and the
